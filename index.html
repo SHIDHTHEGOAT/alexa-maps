@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Alexa Maps</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='26' fill='%23fff' stroke='%2325b8f5' stroke-width='8'/%3E%3Cpath d='M41 25c0-7-5-12-12-12S17 18 17 25c0 11 12 20 12 20s12-9 12-20Z' fill='%23ef1e27'/%3E%3Ccircle cx='29' cy='25' r='5' fill='white'/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="map" aria-label="Map preview">
+        <svg class="map-art" viewBox="0 0 900 780" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Stylized road map">
+          <rect width="900" height="780" fill="#eef1e8" />
+          <g fill="#dfe6d7">
+            <path d="M0 40L180 0l80 100-70 150L0 220z" />
+            <path d="M640 0h260v180l-130 65-150-95z" />
+            <path d="M0 540l140-60 120 110-25 190H0z" />
+            <path d="M700 420l200-40v400H720l-70-140z" />
+          </g>
+          <g fill="#d2daba" opacity=".7">
+            <rect x="270" y="70" width="110" height="74" rx="12" />
+            <rect x="430" y="112" width="125" height="88" rx="12" />
+            <rect x="590" y="265" width="160" height="95" rx="12" />
+            <rect x="90" y="300" width="145" height="110" rx="12" />
+            <rect x="280" y="520" width="155" height="100" rx="12" />
+            <rect x="520" y="590" width="130" height="85" rx="12" />
+          </g>
+          <g fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M-30 170C150 210 260 80 430 115s230 10 500-50" stroke-width="28" />
+            <path d="M20 410c150-20 230 65 370 30s230-10 540 65" stroke-width="25" />
+            <path d="M170-20c20 170 95 250 70 390s95 240 60 430" stroke-width="22" />
+            <path d="M520-30c-20 150 65 230 35 350s-25 270 25 500" stroke-width="24" />
+            <path d="M720-20c-70 130-40 230 40 310s70 220 10 520" stroke-width="18" />
+            <path d="M-30 650c180-30 300 40 460 20s260-80 500-30" stroke-width="20" />
+          </g>
+          <g fill="none" stroke="#cbd3c1" stroke-width="2" stroke-dasharray="8 10">
+            <path d="M-20 95C170 120 250 30 420 55s280 20 520-20" />
+            <path d="M80-20c0 190 50 310 130 420s50 270 40 400" />
+            <path d="M790-10c-90 170-20 300 70 410" />
+            <path d="M-10 730c190-80 320-10 500-40s290-30 430 20" />
+          </g>
+          <path d="M215 635c80-40 120-100 170-145 55-50 85-115 150-145 55-25 95-50 130-105" fill="none" stroke="#2d9ef7" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M215 635c80-40 120-100 170-145 55-50 85-115 150-145 55-25 95-50 130-105" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-dasharray="12 10" opacity=".85" />
+          <g class="map-marker">
+            <circle cx="215" cy="635" r="24" fill="#fff" />
+            <circle cx="215" cy="635" r="13" fill="#219ef7" />
+          </g>
+          <g class="map-marker">
+            <path d="M665 377c0-25 20-45 45-45s45 20 45 45c0 34-45 78-45 78s-45-44-45-78z" fill="#ef1e27" />
+            <circle cx="710" cy="377" r="16" fill="#fff" />
+          </g>
+        </svg>
+
+        <header class="topbar">
+          <div class="brand">
+            <div class="brand-mark" aria-hidden="true">
+              <div class="brand-ring"></div>
+              <div class="brand-pin"></div>
+              <div class="brand-dot"></div>
+            </div>
+            <span>Alexa Maps</span>
+          </div>
+          <button class="profile" aria-label="Open profile">A</button>
+        </header>
+
+        <form class="search" id="searchForm">
+          <div class="search-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 5 5"/></svg>
+          </div>
+          <input id="destination" aria-label="Destination" placeholder="Where do you want to go?" autocomplete="off" />
+          <button type="submit" class="go-button" aria-label="Search">
+            <svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
+          </button>
+        </form>
+
+        <div class="map-tools">
+          <div class="zoom-controls">
+            <button class="zoom-button" aria-label="Zoom in">+</button>
+            <button class="zoom-button" aria-label="Zoom out">−</button>
+          </div>
+          <button class="tool-button" aria-label="My location" title="My location">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>
+          </button>
+          <button class="tool-button" aria-label="Map layers" title="Map layers">
+            <svg viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5"/></svg>
+          </button>
+        </div>
+      </section>
+
+      <aside class="route-card" id="routeCard">
+        <div class="card-grip"></div>
+        <div class="route-heading">
+          <div>
+            <span class="eyebrow">Recommended route</span>
+            <h1>Best road home</h1>
+          </div>
+          <div class="rating">
+            <span>★</span>
+            <strong>5.0</strong>
+          </div>
+        </div>
+
+        <div class="route-summary">
+          <div class="summary-time">
+            <strong id="travelTime">18 min</strong>
+            <span id="distance">12.4 mi</span>
+          </div>
+          <div class="summary-divider"></div>
+          <div class="summary-arrival">
+            <span>Arrival</span>
+            <strong id="arrivalTime">3:42 PM</strong>
+          </div>
+        </div>
+
+        <div class="route-line">
+          <div class="line-dot start"></div>
+          <div class="line-bar"></div>
+          <div class="line-dot end"></div>
+        </div>
+
+        <div class="route-addresses">
+          <div>
+            <span>From</span>
+            <strong>Current location</strong>
+          </div>
+          <div>
+            <span>To</span>
+            <strong id="destinationText">Home</strong>
+          </div>
+        </div>
+
+        <button class="start-button" id="startButton">
+          <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          <span>Start driving</span>
+        </button>
+      </aside>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>
